@@ -1,0 +1,51 @@
+@DS_WEB_API_2_HostAddress = http://localhost:5278
+
+GET {{DS_WEB_API_2_HostAddress}}/weatherforecast/
+Accept: application/json
+
+### Liste des logiciels
+GET {{DS_WEB_API_2_HostAddress}}/api/Logiciels
+Accept: application/json
+
+### Récupérer un logiciel par Id
+GET {{DS_WEB_API_2_HostAddress}}/api/Logiciels/1
+Accept: application/json
+
+### Recherche par code exact (ex: WOR19)
+GET {{DS_WEB_API_2_HostAddress}}/api/Logiciels/code/WOR19
+Accept: application/json
+
+### Créer un logiciel
+POST {{DS_WEB_API_2_HostAddress}}/api/Logiciels
+Content-Type: application/json
+Accept: application/json
+
+{
+  "code": "NEW01",
+  "nom": "NOUVEAU LOGICIEL",
+  "dateEdition": "2024-01-15",
+  "editeur": "EditeurX",
+  "openSource": false,
+  "prixVente": 49.90
+}
+
+### Mettre à jour un logiciel (ex: Id 1)
+PUT {{DS_WEB_API_2_HostAddress}}/api/Logiciels/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": 1,
+  "code": "WOR19",
+  "nom": "WORD 2019 Edition Mise à Jour",
+  "dateEdition": "2018-10-10",
+  "editeur": "Microsoft",
+  "openSource": false,
+  "prixVente": 89.99
+}
+
+### Supprimer un logiciel (ex: Id 3)
+DELETE {{DS_WEB_API_2_HostAddress}}/api/Logiciels/3
+Accept: application/json
+
+###
